@@ -12,6 +12,8 @@ npm run lint    # next lint only
 
 No test runner is configured yet.
 
+**Don't run `npm run build` while a dev server is up** — both share one `.next/` dir and the concurrent write corrupts the dev server's cache (blank page + webpack `vendor-chunks` ENOENT warnings). Recover with `rm -rf .next` and restart dev.
+
 ## What this is
 
 A production Next.js port of a single-file design prototype. Two files are the **source of truth** and must be respected, not redesigned:
@@ -23,7 +25,10 @@ When extending, reproduce the established system rather than inventing new patte
 
 ## Architecture
 
-Server component `app/page.tsx` composes client "islands". The interactive/motion layer is deliberately isolated in `"use client"` components so most of the tree stays static:
+Server component `app/page.tsx` composes client "islands": `Hero` → `SelectedWork` → `About` → `WorkGrid` → `Contact` → footer, all inside `SmoothScroll`, with `Reveal` mounted once at the top. Section content (`SelectedWork`, `About`, `WorkGrid`) is static server-rendered — only the scroll/motion/interaction pieces are client components. The interactive/motion layer is deliberately isolated in `"use client"` components so most of the tree stays static:
+
+- **`Reveal.tsx`** ports the prototype's IntersectionObserver scroll-reveal: adds `.in` to every `.reveal` as it enters view. Works alongside Lenis (IO reads real scroll), no GSAP wiring. Under reduced motion it just marks everything visible.
+- **`Contact.tsx`** owns the magnetic CTA (pointer-follow transform on the button); skipped under reduced motion.
 
 - **`SmoothScroll.tsx`** wraps the page and is the single owner of scroll: it drives `lenis.raf` from GSAP's ticker and forwards `lenis.on('scroll')` → `ScrollTrigger.update`. Because of this, native `scroll-behavior` is set to `auto` in globals.css — do not re-enable smooth CSS scroll, it fights Lenis. The whole thing is skipped under `prefers-reduced-motion`.
 - **`Hero.tsx`** dynamically imports `ParticleField` with `ssr: false` (WebGL is client-only) and runs the SplitText headline reveal inside a `gsap.context()` scoped to the header.
@@ -37,6 +42,8 @@ Non-obvious points to preserve:
 - The grid is built imperatively as `THREE.Points` (custom shader, speed → size/alpha) + `THREE.LineSegments`. Lines connect only right/down grid neighbours (O(n)), which is equivalent to the prototype's distance threshold since it only ever linked adjacent cells.
 - **The Canvas must be wrapped in an own positioned `<div className="hero-canvas">`.** R3F stamps `position:relative` inline on its container, which beats the stylesheet — styling R3F's container via `className` fails and the canvas falls into flex flow beside the hero text.
 - Fallbacks: `dense` (70 vs 34 columns) branches on viewport width for mobile; `frozen` (from `prefers-reduced-motion`) renders a static grid with no `useFrame` updates.
+- **No-WebGL is a first-class path.** A `webglSupported()` probe returns `null` before mounting the Canvas when there's no GPU context, and a `WebGLBoundary` class swallows any R3F throw. Without this, a context-creation failure unmounts the whole page (blank portfolio). The field is decorative — losing it must never take the site down.
+- Camera is **orthographic at zoom 1**, so world units are CSS pixels and the prototype's constants apply 1:1. It's a flat 2D grid — a perspective camera with per-particle z warped the layout.
 
 ## Conventions
 
