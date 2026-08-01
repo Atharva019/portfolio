@@ -48,7 +48,7 @@ export default function Contact() {
             GitHub
           </a>
           <a
-            href="https://linkedin.com/in/atharva-kadam-3572a2225"
+            href="https://www.linkedin.com/in/atharva-kadam-3572a2225/"
             target="_blank"
             rel="noreferrer"
           >

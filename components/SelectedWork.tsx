@@ -9,6 +9,7 @@ type Project = {
   stats: Stat[];
   tags: string[];
   frame: "browser" | "phone";
+  videoSrc?: string;
   overlay?: ReactNode; // interim hint until a real recording drops in
 };
 
@@ -53,6 +54,7 @@ const projects: Project[] = [
     ],
     tags: ["GenAI", "Agents", "RAG", "Tool Use", "Systems"],
     frame: "browser",
+    videoSrc: "/videos/ai-sales-agent-promo.mp4",
   },
   {
     index: "03 / PrepMind AI",
@@ -79,6 +81,7 @@ const projects: Project[] = [
     ],
     tags: ["IoT", "Jetpack Compose", "Kotlin", "Android", "ML"],
     frame: "phone",
+    videoSrc: "/videos/smart-kisan-mitra.mp4",
   },
   {
     index: "05 / SparePartsManager",
@@ -92,10 +95,11 @@ const projects: Project[] = [
     ],
     tags: ["Android", "Kotlin", "Jetpack Compose", "Room", "Offline-first"],
     frame: "phone",
+    videoSrc: "/videos/spare-parts-promo.mp4",
   },
 ];
 
-function MockupSlot({ frame, overlay }: Pick<Project, "frame" | "overlay">) {
+function MockupSlot({ frame, overlay, videoSrc }: Pick<Project, "frame" | "overlay" | "videoSrc">) {
   return (
     <div className={`mockup-slot${frame === "phone" ? " phone" : ""}`}>
       {frame === "browser" ? (
@@ -107,18 +111,33 @@ function MockupSlot({ frame, overlay }: Pick<Project, "frame" | "overlay">) {
       ) : (
         <div className="notch" />
       )}
+
+      {videoSrc ? (
+        <video
+          src={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      ) : null}
+
       {overlay}
-      <div className="placeholder">
-        <div className="ic">▣</div>
-        <div className="t">Mockup slot reserved</div>
-        <div className="d">
-          {frame === "phone" ? "Screen recording" : "Live demo recording"} drops in
-          here
-          <br />
-          (10s loop · {frame === "phone" ? "portrait" : "webm/mp4"} · monochrome
-          frame)
+
+      {!videoSrc ? (
+        <div className="placeholder">
+          <div className="ic">▣</div>
+          <div className="t">Mockup slot reserved</div>
+          <div className="d">
+            {frame === "phone" ? "Screen recording" : "Live demo recording"} drops in
+            here
+            <br />
+            (10s loop · {frame === "phone" ? "portrait" : "webm/mp4"} · monochrome
+            frame)
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }
@@ -164,7 +183,7 @@ export default function SelectedWork() {
             </div>
 
             <div className="proj-visual reveal">
-              <MockupSlot frame={p.frame} overlay={p.overlay} />
+              <MockupSlot frame={p.frame} overlay={p.overlay} videoSrc={p.videoSrc} />
             </div>
           </div>
         ))}
