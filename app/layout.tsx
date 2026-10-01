@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
+import Nav from "@/components/Nav";
+import Reveal from "@/components/Reveal";
+import SmoothScroll from "@/components/SmoothScroll";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -39,7 +43,19 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      {/* Shell lives here, not in page.tsx, so /work/[slug] gets the same nav,
+          scroll owner and footer — and Lenis survives client-side navigation. */}
+      <body>
+        <SmoothScroll>
+          <Reveal />
+          <Nav />
+          {children}
+          <footer className="site-foot wrap">
+            <span>© {new Date().getFullYear()} Atharva</span>
+            <span>AI/ML · GenAI · Android</span>
+          </footer>
+        </SmoothScroll>
+      </body>
     </html>
   );
 }

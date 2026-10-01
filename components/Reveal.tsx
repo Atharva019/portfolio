@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -9,6 +10,9 @@ import { useEffect } from "react";
  * CSS (`.reveal` is forced visible there), so this is a no-op enhancement.
  */
 export default function Reveal() {
+  // Mounted once in the layout, so re-scan when the route (and its DOM) changes.
+  const pathname = usePathname();
+
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -28,7 +32,7 @@ export default function Reveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }
