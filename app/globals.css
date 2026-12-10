@@ -861,6 +861,10 @@ div[tabindex="0"]:focus-visible {
   .site-foot { flex-direction: column; gap: 12px; }
 }
 
+@media (max-width: 520px) {
+  .case-nav { flex-direction: column; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue .bar::after,
   .vfx .box,

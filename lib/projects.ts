@@ -65,6 +65,80 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "supportmesh",
+    title: "SupportMesh",
+    subtitle: "Multi-agent e-commerce support with human approval",
+    kicker: "Agentic AI · Customer support automation",
+    desc: "An AI support workspace for ShopNest, a fictional online store. It answers order and policy questions, routes unresolved tickets to staff, and asks a lead to approve high-value refunds in the same conversation.",
+    role: "Creator & AI Systems Engineer",
+    timeframe: "2026",
+    status: "published",
+    stats: [
+      { v: "36", l: "Local test conversations" },
+      { v: "24/30", l: "Complete eligible replies" },
+      { v: "0", l: "Unexpected writes in test" },
+    ],
+    tags: ["LangGraph", "FastAPI", "PostgreSQL", "pgvector", "Human-in-the-loop"],
+    frame: "browser",
+    overlay: [
+      { lbl: "Customer request", box: [20, 10, 34, 22] },
+      { lbl: "Policy review", box: [20, 56, 34, 22] },
+      { lbl: "Lead approval", box: [56, 10, 34, 22] },
+      { lbl: "Refund receipt", box: [56, 56, 34, 22] },
+    ],
+    repo: "https://github.com/Atharva019/supportmesh/tree/codex/support-workspaces",
+    live: "https://supportmesh-one.vercel.app/",
+    study: {
+      lead: "I built a support agent that can check an order, ask a lead to approve a refund, and deliver the receipt in the original customer chat.",
+      overview: "SupportMesh is an end-to-end support workspace for a fictional e-commerce store. Customers can track orders and ask about store policies. Staff handle escalations from a shared queue, and leads review high-value refund proposals before execution. The public sandbox uses a scripted model to demonstrate these workflows.",
+      problem: "A damaged-item refund spans several steps. The system has to identify the order, verify ownership and eligibility, request approval when required, and tell the customer what actually happened. Each step must stay tied to the same ticket even when a person takes over.",
+      constraints: [
+        "Order lookups and conversation history must be scoped to the signed-in customer.",
+        "A lead must approve high-value refunds before any ledger write. A retried approval must leave a single refund record.",
+        "Missing evidence, failed checks, and model timeouts must lead to clarification or staff review.",
+      ],
+      approach: {
+        prose: "The FastAPI service passes each ticket to a LangGraph workflow. Triage identifies the request, pgvector retrieves relevant policy, and the resolver uses read-only order tools to draft a reply or propose an action. A critic checks the evidence, and deterministic rules enforce eligibility and refund limits. High-value proposals pause at a PostgreSQL checkpoint so a lead can review the order, amount, and reason. On approval, the executor records the sandbox refund and the customer sees a confirmation based on the receipt.",
+      },
+      decisions: [
+        {
+          decision: "Limit the model to read tools and action proposals",
+          why: "The executor can enforce policy and prevent duplicate refunds at the point where money would move.",
+          tradeOff: "Each supported action needs an explicit schema, validation, and receipt handling.",
+        },
+        {
+          decision: "Pause and resume the same ticket for lead review",
+          why: "The lead sees the proposed action in context, and the customer gets the outcome in the chat they started.",
+          tradeOff: "The workflow must persist state while it waits and handle repeated or interrupted approval requests.",
+        },
+      ],
+      challenges: [
+        {
+          challenge: "Customers supplied missing or incorrect order IDs over several turns.",
+          solution: "The workflow asks for the order ID in the existing ticket, checks ownership on lookup, and uses the recent conversation to continue after the customer supplies the correct one.",
+        },
+        {
+          challenge: "The benchmark scorer marked several incomplete cancellation replies as resolved.",
+          solution: "I reviewed the conversations and found three replies that addressed cancellation but omitted the refund question. The review counted 24 complete answers out of 30 eligible cases.",
+        },
+      ],
+      outcome: [
+        "A hosted walkthrough verified order tracking and customer isolation. A lead approved a ₹6,400 sandbox refund, which produced one ledger record and a receipt in the original customer chat.",
+        "In 36 local Qwen 3.5 9B conversations with fictional data, 24 of 30 eligible cases received complete answers without staff. Three of six cases that required staff were routed correctly, and the run recorded zero unexpected writes.",
+      ],
+      stack: {
+        frontend: ["HTML", "CSS", "JavaScript"],
+        backend: ["Python", "FastAPI", "PostgreSQL", "pgvector"],
+        mlAi: ["LangGraph", "LangChain", "Ollama", "Qwen 3.5 9B"],
+        infra: ["Docker", "Vercel", "Render", "Neon"],
+      },
+      nextSteps: [
+        "Improve delivery-credit handling after the critic timed out in all three local repetitions.",
+        "Repeat the same benchmark with a hosted model to measure answer completeness, staff routing, and latency.",
+      ],
+    },
+  },
+  {
     slug: "director-ai",
     title: "Director-AI",
     subtitle: "Browser-based real-time computer vision system",
