@@ -80,6 +80,7 @@ export const projects: Project[] = [
     ],
     tags: ["LangGraph", "FastAPI", "PostgreSQL", "pgvector", "Human-in-the-loop"],
     frame: "browser",
+    videoSrc: "/videos/supportmesh-promo.mp4",
     overlay: [
       { lbl: "Customer request", box: [20, 10, 34, 22] },
       { lbl: "Policy review", box: [20, 56, 34, 22] },
