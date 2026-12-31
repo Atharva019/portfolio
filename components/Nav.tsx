@@ -1,12 +1,13 @@
-export default function Nav() {
+import type { Portfolio } from "@/lib/content";
+
+export default function Nav({ name, show, home }: { name: string; show: Portfolio["show"]; home: string }) {
   return (
     <nav className="site-nav">
-      <div className="brand">ATHARVA</div>
+      <a className="brand" href={home}>{name.toUpperCase()}</a>
       <div className="links">
-        {/* Root-relative so they still work from /work/[slug] */}
-        <a href="/#work">Work</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
+        {show.work && <a href={home + "#work"}>Work</a>}
+        {show.about && <a href={home + "#about"}>About</a>}
+        {show.contact && <a href={home + "#contact"}>Contact</a>}
       </div>
     </nav>
   );

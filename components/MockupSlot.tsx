@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Project } from "@/lib/projects";
+import { useEffect, useRef } from "react";
+import type { Project } from "@/lib/content";
 
 type MockupSlotProps = Pick<Project, "frame" | "overlay" | "videoSrc" | "posterSrc" | "title">;
 
 /**
  * Monochrome device frame: browser (4:3) or phone (3:4).
- * - Real video player with autoplay, loop, muted, playsInline, preload="metadata".
+ * - Real video player with autoplay, loop, muted, playsInline, preload="none".
  * - Respects `prefers-reduced-motion: reduce`: pauses autoplay, enables manual controls.
  * - Handles missing media gracefully with an honest, editorial empty state.
  */
@@ -19,40 +19,32 @@ export default function MockupSlot({
   title,
 }: MockupSlotProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
-
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mq.matches);
-    if (mq.matches) {
-      setIsPlaying(false);
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    function sync() {
+      if (!video) return;
+      video.controls = motion.matches;
+      if (visible && videoSrc && video.getAttribute("src") !== videoSrc) video.src = videoSrc;
+      if (visible && !motion.matches) {
+        video.play().catch(() => { if (visible) video.controls = true; });
+      } else video.pause();
     }
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setPrefersReducedMotion(e.matches);
-      if (e.matches && videoRef.current) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
     };
+  }, [videoSrc]);
 
-    mq.addEventListener("change", handleChange);
-    return () => mq.removeEventListener("change", handleChange);
-  }, []);
-
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const hasMedia = Boolean(videoSrc || (overlay && overlay.length > 0));
+  const hasMedia = Boolean(videoSrc || posterSrc || (overlay && overlay.length > 0));
 
   return (
     <div
@@ -75,44 +67,19 @@ export default function MockupSlot({
         <div className="video-wrap" style={{ position: "relative", width: "100%", height: "100%" }}>
           <video
             ref={videoRef}
-            src={videoSrc}
-            poster={posterSrc}
-            autoPlay={!prefersReducedMotion}
+            poster={posterSrc || undefined}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
-
-          {prefersReducedMotion ? (
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? "Pause demo recording" : "Play demo recording"}
-              style={{
-                position: "absolute",
-                bottom: "16px",
-                right: "16px",
-                background: "rgba(10, 10, 10, 0.8)",
-                color: "#fafafa",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                padding: "6px 12px",
-                borderRadius: "100px",
-                fontSize: "11px",
-                letterSpacing: "1px",
-                textTransform: "uppercase",
-                cursor: "pointer",
-                backdropFilter: "blur(4px)",
-              }}
-            >
-              {isPlaying ? "Pause" : "Play"}
-            </button>
-          ) : null}
         </div>
       ) : null}
 
-      {!videoSrc && overlay && overlay.length > 0 ? (
+      {!videoSrc && posterSrc && <img src={posterSrc} loading="lazy" alt={title + " preview"}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+      {!videoSrc && !posterSrc && overlay && overlay.length > 0 ? (
         <div className="vfx" aria-hidden="true">
           {overlay.map((o, i) => (
             <div

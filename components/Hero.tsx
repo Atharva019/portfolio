@@ -1,57 +1,36 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
+import { useEffect, useState } from "react";
+import type { Portfolio } from "@/lib/content";
 
-gsap.registerPlugin(SplitText);
-
-// WebGL is client-only — never render the Canvas on the server.
 const ParticleField = dynamic(() => import("./ParticleField"), { ssr: false });
 
-export default function Hero() {
-  const root = useRef<HTMLElement>(null);
-
+export default function Hero({ profile }: Pick<Portfolio, "profile">) {
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      const split = new SplitText("h1.hero-title", { type: "lines,chars", linesClass: "hero-line" });
-      gsap.set(".hero-line", { overflow: "hidden" });
-
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.from(split.chars, { yPercent: 120, duration: 1, stagger: 0.02 })
-        .from(".eyebrow", { opacity: 0, y: 16, duration: 0.8 }, 0.2)
-        .from(".hero .sub", { opacity: 0, y: 16, duration: 0.8 }, 0.4)
-        .from(".scroll-cue", { opacity: 0, duration: 0.8 }, 0.7);
-
-      return () => split.revert();
-    }, root);
-
-    return () => ctx.revert();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.requestIdleCallback) {
+      const id = window.requestIdleCallback(() => setReady(true), { timeout: 1800 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(() => setReady(true), 500);
+    return () => clearTimeout(id);
   }, []);
 
   return (
-    <header className="hero" ref={root}>
-      <ParticleField />
+    <header className="hero">
+      {ready && <ParticleField />}
       <div className="wrap hero-content">
-        <div className="eyebrow">AI/ML · GenAI · Android</div>
+        <div className="eyebrow">{profile.specialty}</div>
         <h1 className="hero-title">
-          <span className="mark">Atharva</span>
+          <span className="mark">{profile.name}</span>
           <br />
-          builds things
+          {profile.headline}
         </h1>
-        <p className="sub">
-          Engineer working at the intersection of machine learning and mobile —
-          from GenAI systems to Android apps that ship. Move your cursor through
-          the field.
-        </p>
+        <p className="sub">{profile.intro}</p>
       </div>
-      <div className="scroll-cue">
-        <div className="bar" />
-        Scroll
-      </div>
+      <div className="scroll-cue"><div className="bar" />Scroll</div>
     </header>
   );
 }

@@ -1,68 +1,6 @@
-/**
- * Single source of truth for the Selected Work cards and the /work/[slug] case
- * study pages. Content is factual — stats stay qualitative, no invented metrics.
- * Adding a project is a data-only change: append a new entry to `projects`.
- */
+import type { Project } from "./content";
 
-export type Stat = { v: string; l: string };
-
-/** Static frame treatment for cards with no recording yet: hairline boxes in the
-    prototype's `.vfx` idiom. Positions are [top, left, width, height] in %. */
-export type OverlayBox = { lbl: string; box: [number, number, number, number] };
-
-export type Decision = {
-  decision: string;
-  why: string;
-  tradeOff: string;
-};
-
-export type GroupedStack = {
-  frontend?: string[];
-  backend?: string[];
-  mlAi?: string[];
-  mobile?: string[];
-  infra?: string[];
-};
-
-export type CaseStudyContent = {
-  lead: string;
-  overview: string;
-  problem?: string;
-  constraints?: string[];
-  approach?: {
-    prose: string;
-    diagram?: string;
-  };
-  decisions?: Decision[];
-  challenges?: {
-    challenge: string;
-    solution: string;
-  }[];
-  outcome?: string[];
-  stack?: GroupedStack;
-  nextSteps?: string[];
-};
-
-export type Project = {
-  slug: string;
-  title: string;
-  subtitle: string;
-  kicker: string;
-  desc: string;
-  role: string;
-  timeframe: string;
-  status: "published" | "draft";
-  stats: Stat[];
-  tags: string[];
-  frame: "browser" | "phone";
-  videoSrc?: string;
-  posterSrc?: string;
-  overlay?: OverlayBox[];
-  repo?: string;
-  live?: string;
-  study?: CaseStudyContent;
-};
-
+// Initial content for portfolios that have not yet published through the studio.
 export const projects: Project[] = [
   {
     slug: "supportmesh",
@@ -444,32 +382,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-/** Returns only published projects for public display */
-export const getPublishedProjects = () =>
-  projects.filter((p) => p.status === "published");
-
-/** "01 / Director-AI" — the card's index label. */
-export const indexLabel = (p: Project, i: number) =>
-  `${String(i + 1).padStart(2, "0")} / ${p.title}`;
-
-/** "02 / 04" — case study header counter */
-export const caseStudyIndex = (p: Project) => {
-  const published = getPublishedProjects();
-  const idx = published.findIndex((item) => item.slug === p.slug);
-  const total = published.length;
-  if (idx === -1) return `01 / ${String(total).padStart(2, "0")}`;
-  return `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-};
-
-export const findProject = (slug: string) =>
-  getPublishedProjects().find((p) => p.slug === slug);
-
-export const getPrevNextProjects = (slug: string) => {
-  const published = getPublishedProjects();
-  const idx = published.findIndex((p) => p.slug === slug);
-  if (idx === -1) return { prev: null, next: null };
-  const prev = published[(idx - 1 + published.length) % published.length];
-  const next = published[(idx + 1) % published.length];
-  return { prev, next };
-};

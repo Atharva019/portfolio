@@ -1,26 +1,24 @@
 import Link from "next/link";
 import MockupSlot from "@/components/MockupSlot";
 import { ProjectLinks } from "@/components/SelectedWork";
-import {
-  caseStudyIndex,
-  getPrevNextProjects,
-  type Project,
-} from "@/lib/projects";
+import type { Project } from "@/lib/content";
 
-type CaseStudyLayoutProps = {
-  project: Project;
-};
-
-export default function CaseStudyLayout({ project }: CaseStudyLayoutProps) {
+export default function CaseStudyLayout({ project, projects, home }: {
+  project: Project; projects: Project[]; home: string;
+}) {
   const { study } = project;
-  const numLabel = caseStudyIndex(project);
-  const { prev, next } = getPrevNextProjects(project.slug);
+  const studies = projects.filter(p => p.study);
+  const index = studies.indexOf(project);
+  const numLabel = [projects.indexOf(project) + 1, projects.length].map(n => String(n).padStart(2, "0")).join(" / ");
+  const prev = studies.length > 1 && studies[(index - 1 + studies.length) % studies.length];
+  const next = studies.length > 1 && studies[(index + 1) % studies.length];
+  const path = (slug: string) => home === "/" ? `/work/${slug}` : `${home}?slug=${slug}`;
 
   return (
     <article className="section case">
       <div className="wrap">
         {/* Section 1: Header */}
-        <Link href="/#work" className="case-back" aria-label="Back to selected work section">
+        <Link href={home + "#work"} className="case-back" aria-label="Back to selected work section">
           <span aria-hidden>&larr;</span> Selected work
         </Link>
 
@@ -100,12 +98,6 @@ export default function CaseStudyLayout({ project }: CaseStudyLayoutProps) {
               <section className="case-block reveal" aria-labelledby="heading-approach">
                 <h3 id="heading-approach">Approach & Architecture</h3>
                 <p>{study.approach.prose}</p>
-                {study.approach.diagram ? (
-                  <div
-                    className="case-diagram"
-                    dangerouslySetInnerHTML={{ __html: study.approach.diagram }}
-                  />
-                ) : null}
               </section>
             ) : null}
 
@@ -253,7 +245,7 @@ export default function CaseStudyLayout({ project }: CaseStudyLayoutProps) {
         <nav className="case-nav reveal" aria-label="Case study navigation">
           {prev ? (
             <Link
-              href={`/work/${prev.slug}`}
+              href={path(prev.slug)}
               className="case-nav-btn"
               aria-label={`Previous project: ${prev.title}`}
             >
@@ -262,13 +254,13 @@ export default function CaseStudyLayout({ project }: CaseStudyLayoutProps) {
             </Link>
           ) : <div />}
 
-          <Link href="/#work" className="case-nav-back">
+          <Link href={home + "#work"} className="case-nav-back">
             Selected work
           </Link>
 
           {next ? (
             <Link
-              href={`/work/${next.slug}`}
+              href={path(next.slug)}
               className="case-nav-btn"
               style={{ textAlign: "right" }}
               aria-label={`Next project: ${next.title}`}

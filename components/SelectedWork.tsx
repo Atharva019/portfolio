@@ -1,6 +1,6 @@
 import Link from "next/link";
 import MockupSlot from "@/components/MockupSlot";
-import { getPublishedProjects, indexLabel, type Project } from "@/lib/projects";
+import type { Project } from "@/lib/content";
 
 /** Outbound repo/demo pills — same pill shape as `.tag`, inverted on hover.
     Only rendered for links that exist, so there are never dead targets. */
@@ -22,8 +22,7 @@ export function ProjectLinks({ repo, live }: Pick<Project, "repo" | "live">) {
   );
 }
 
-export default function SelectedWork() {
-  const published = getPublishedProjects();
+export default function SelectedWork({ published, home }: { published: Project[]; home: string }) {
   const last = String(published.length).padStart(2, "0");
 
   return (
@@ -38,7 +37,7 @@ export default function SelectedWork() {
         {published.map((p, i) => (
           <div key={p.slug} className={`project${i % 2 === 1 ? " reverse" : ""}`}>
             <div className="proj-text reveal">
-              <div className="proj-index">{indexLabel(p, i)}</div>
+              <div className="proj-index">{String(i + 1).padStart(2, "0")} / {p.title}</div>
               <h2 className="proj-title">{p.title}</h2>
               <div className="proj-kicker">{p.kicker}</div>
               <p className="proj-desc">{p.desc}</p>
@@ -60,7 +59,7 @@ export default function SelectedWork() {
               <ProjectLinks repo={p.repo} live={p.live} />
               {/* No case study written yet ⇒ no CTA, rather than a link to "#" */}
               {p.study ? (
-                <Link href={`/work/${p.slug}`} className="proj-cta" aria-label={`View ${p.title} case study`}>
+                <Link href={home === "/" ? `/work/${p.slug}` : `${home}?slug=${p.slug}`} className="proj-cta" aria-label={`View ${p.title} case study`}>
                   View case study <span>&rarr;</span>
                 </Link>
               ) : null}

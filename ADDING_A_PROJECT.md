@@ -1,12 +1,16 @@
 # Adding a Project to the Portfolio
 
-This portfolio uses a single typed data source (`lib/projects.ts`). Adding or modifying a project is a data-only change. Homepage project cards, `/work/[slug]` routes, project numbering, and metadata all derive from this single array automatically.
+Open **/admin → Projects → Add project** after [setting up the studio](DEPLOY.md). Enter a unique lowercase slug, add the project details, and choose **Add case study** for a dedicated page. Check **Visible on publish**, save the draft, preview it and publish. Projects without case studies get a card only.
+
+The code workflow below controls the initial content. After the first saved draft, edit that draft in the studio. After the first publish, the public pages read the published PostgreSQL snapshot. Editing `lib/projects.ts` does not overwrite stored content.
 
 ---
 
 ## Media Conventions
 
-Place all demo assets in `/public/videos/`:
+Use **Media library** or the project editor to upload a video and optional poster after [configuring Supabase S3](DEPLOY.md#supabase-media-uploads). Save the draft and preview the result. Files become public upon upload.
+
+For the initial code-based content, bundled files in `/public/videos/` still work.
 - **Format:** MP4 (H.264) or WebM, under ~3 MB per loop.
 - **Naming convention:** kebab-case matching the project slug:
   - Video: `/videos/<slug>-promo.mp4` or `/videos/<slug>.mp4`
@@ -21,7 +25,7 @@ Place all demo assets in `/public/videos/`:
 ## Project Status
 
 Every project includes a `status` field:
-- `"published"`: Project appears on the homepage and generates a static `/work/[slug]` route.
+- `"published"`: Project appears on the homepage and gets a `/work/[slug]` route if a case study exists.
 - `"draft"`: Project is saved in the codebase but omitted from navigation, homepage cards, and public routes until ready.
 
 ---

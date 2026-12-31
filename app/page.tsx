@@ -1,18 +1,11 @@
-import Hero from "@/components/Hero";
-import SelectedWork from "@/components/SelectedWork";
-import About from "@/components/About";
-import WorkGrid from "@/components/WorkGrid";
-import Contact from "@/components/Contact";
+import PortfolioPage from "@/components/PortfolioPage";
+import { published } from "@/lib/store";
 
-// Nav, SmoothScroll, Reveal and the footer are the shell — see app/layout.tsx.
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <SelectedWork />
-      <About />
-      <WorkGrid />
-      <Contact />
-    </>
-  );
+export async function generateMetadata() {
+  const { seo, profile } = await published();
+  return { ...seo, openGraph: { ...seo, url: "/", siteName: profile.name, type: "website" } };
+}
+
+export default async function Home() {
+  return <PortfolioPage data={await published()} />;
 }

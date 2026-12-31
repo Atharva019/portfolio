@@ -1,0 +1,176 @@
+.studio {
+  min-height: 100dvh;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.studio-nav, .studio-nav > div, .studio-heading, .studio .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.studio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  padding: 14px 32px;
+  font-size: 13px;
+}
+.studio-nav .brand { font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
+.studio-nav :is(button, a), .studio .back { padding-block: 9px; }
+.studio-nav [aria-current], .studio-nav :is(button, a):hover, .studio .back:hover, .studio footer button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.dot-field {
+  background-image: radial-gradient(circle, #0003 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+.studio-heading { padding-block: 50px; flex-wrap: wrap; align-items: flex-end; }
+.dot-field .studio-heading { padding-block: clamp(52px, 8vh, 96px); align-items: center; }
+.studio .back { margin-bottom: 14px; font-weight: 600; }
+.dot-field h1 {
+  font-size: clamp(54px, 7.5vw, 104px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: .94;
+}
+.studio .draft { max-width: 100%; }
+.studio .proj-stats { gap: 0; margin-bottom: 26px; }
+.studio .stat { flex: 1; }
+.studio .proj-stats .stat .v { font-size: clamp(34px, 4vw, 48px); line-height: 1; letter-spacing: -2px; }
+.studio .proj-stats .stat .l, .studio .revision { color: #525252; }
+.studio .actions { flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.studio :where(.actions button, .actions a, .stack button, .button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  padding: 11px 21px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.studio .primary, .studio :where(.actions button, .actions a, .stack button, .button):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.studio .primary:hover { background: #353535; }
+.studio .revision { font-size: 13px; margin-top: 14px; }
+.studio-body { padding-bottom: 72px; }
+.studio .sec-label { margin: 48px 0 30px; }
+.section-index { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6%; }
+.section-index h3, .studio-body h2:not(.sec-label) { font-size: 26px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+.section-index button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  min-height: 50px; font-size: 15px; text-align: left; border-bottom: 1px solid var(--line);
+}
+.section-index button span { color: var(--muted); font-size: 18px; padding-right: 5px; }
+.section-index button:hover { border-color: var(--ink); }
+.section-index button:hover span { color: var(--ink); padding-right: 0; }
+.studio footer { flex-direction: row; }
+.studio footer button { color: var(--ink); font-weight: 600; flex-shrink: 0; }
+.studio :disabled { opacity: .5; cursor: default; }
+.studio svg:not(.skill-mark) { width: 16px; height: 16px; stroke-width: 1.7; }
+.studio fieldset { min-width: 0; }
+.studio .stack, .studio .fields, .studio .subpanel { display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; }
+.studio .stack > :is(button, .button), .studio .subpanel > button { justify-self: start; }
+.studio .fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.studio .wide { grid-column: 1 / -1; }
+.studio label { font-weight: 600; display: block; }
+.studio :is(input:not([type=checkbox]), textarea, select) {
+  display: block; width: 100%; margin-top: 8px;
+  border: 1px solid #ccc; border-radius: 12px; padding: 14px;
+  background: white; font-size: 16px; font-weight: 400; resize: vertical;
+}
+.studio input[type=checkbox] { accent-color: var(--ink); margin-right: 9px; width: 17px; height: 17px; vertical-align: middle; }
+.studio details, .studio .subpanel { border-top: 1px solid var(--line); padding-top: 22px; }
+.studio summary { font-size: 22px; font-weight: 700; letter-spacing: -.6px; cursor: pointer; }
+.studio summary small { float: right; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.studio details[open] > summary, .studio details > div { margin-bottom: 20px; }
+.studio article p { white-space: pre-wrap; }
+.studio article a { text-decoration: underline; }
+.studio.login { display: grid; align-items: center; }
+.studio.login .wrap { display: grid; justify-items: start; padding-block: 50px; }
+.studio.login p { font-size: 16px; color: #454545; margin: 24px 0; }
+.studio.login p + p { margin-top: 0; }
+@media (max-width: 820px) {
+  .studio-nav { padding: 10px 20px; }
+  .studio-nav > div { gap: 15px; }
+  .studio .wrap { padding-inline: 22px; }
+  .studio-heading { padding-block: 34px; }
+  .section-index { gap: 28px; }
+  .section-index h3 { font-size: 22px; }
+}
+@media (max-width: 650px) {
+  .studio-nav { gap: 12px; flex-wrap: wrap; font-size: 12px; }
+  .studio-nav .brand { font-size: 13px; }
+  .studio-nav > div { gap: 12px; }
+  .studio .eyebrow { font-size: 10px; letter-spacing: 3px; margin-bottom: 14px; }
+  .dot-field .studio-heading { padding-block: 36px; gap: 36px; }
+  .studio .draft { width: 100%; }
+  .studio .proj-stats { margin-bottom: 18px; }
+  .studio .proj-stats .stat .l { font-size: 10px; }
+  .studio .actions { gap: 6px; }
+  .studio .actions :is(button, a) { flex: auto; font-size: 12px; padding: 9px; }
+  .studio .fields, .section-index { grid-template-columns: minmax(0,1fr); }
+  .studio .sec-label { margin: 32px 0 20px; }
+  .section-index h3 { margin: 0; }
+  .studio-body { padding-bottom: 36px; }
+}
+
+.edit-skills, .media-editor {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1.7fr) minmax(220px, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+.edit-skills { border-top: 1px solid var(--line); padding: 26px 0 8px; }
+.edit-skills form, .skill-list, .media-file { display: flex; align-items: center; gap: 8px; }
+.edit-skills form button { flex: none; }
+.edit-skills form input[name=skill] { margin: 0; padding: 10px 14px; min-width: 0; }
+.skill-list { margin: 18px 0; flex-wrap: wrap; }
+.studio .skill-list button { padding: 6px 11px; min-height: 34px; font-size: 14px; }
+.studio .skill-list svg { width: 13px; height: 13px; }
+.studio .remove-link {
+  border: none; background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 500; padding: 0;
+}
+.studio .remove-link:hover { color: var(--ink); text-decoration: underline; }
+.media-editor { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); align-items: center; }
+.media-preview {
+  background: var(--ink); color: #ccc; display: grid; place-items: center;
+  overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9;
+}
+.media-preview :is(video, img) { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.media-file { flex-wrap: wrap; column-gap: 16px; }
+.media-file + .media-file { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+.media-file small { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.media-file a { font-weight: 600; font-size: 13px; }
+.media-editor p { margin-top: 14px; font-weight: 600; }
+.studio .media-file label {
+  display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; font-size: 13px;
+  position: relative; border-radius: 99px; background: var(--ink); color: var(--paper);
+}
+.studio .media-file label:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.studio .media-file input[type=file] {
+  position: absolute; inset: 0; opacity: 0; height: 100%; margin: 0; padding: 0; cursor: pointer;
+}
+@media (max-width: 820px) {
+  .edit-skills .skill-mark { width: 64px; height: 64px; }
+  .edit-skills { grid-template-columns: 60px minmax(0,1fr); gap: 18px; }
+  .edit-skills > div:last-child { grid-column: 2; }
+  .media-editor { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}
+@media (max-width: 520px) {
+  .edit-skills { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .edit-skills > div:last-child { grid-column: 1; }
+  .media-file { column-gap: 11px; }
+  .studio .media-file label { padding-inline: 12px; }
+}

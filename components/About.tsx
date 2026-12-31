@@ -1,62 +1,38 @@
-const skills = [
-  "Python",
-  "PyTorch",
-  "GenAI",
-  "LLMs",
-  "Gemini API",
-  "Groq",
-  "NVIDIA NIM",
-  "Computer Vision",
-  "Ollama",
-  "RAG",
-  "Agents",
-  "Kotlin",
-  "Jetpack Compose",
-  "Android",
-  "IoT",
-  "TypeScript",
-  "Next.js",
-];
+import type { Portfolio } from "@/lib/content";
 
-export default function About() {
+function paragraph(copy: string) {
+  return copy.split("**").map((part, i) => i % 2 ? <span className="em" key={i}>{part}</span> : part);
+}
+
+export default function About({ profile, skills }: Pick<Portfolio, "profile" | "skills">) {
+  const names = skills.flatMap(group => group.items);
   return (
     <section className="section" id="about">
       <div className="wrap">
         <div className="sec-label reveal">
           <span className="num">About</span>
           <span className="rule" />
-          <span>Two crafts</span>
+          {profile.resume && <a href={profile.resume} target="_blank" rel="noreferrer">Résumé ↗</a>}
         </div>
-
         <div className="about-grid">
           <div className="about-col reveal">
-            <h3>AI / ML · GenAI</h3>
-            <p>
-              I build systems that <span className="em">reason</span> — vision
-              models that run live, and GenAI agents grounded enough to trust
-              with real work.
-            </p>
+            <h3>{profile.aboutTitle}</h3>
+            <p>{paragraph(profile.about)}</p>
           </div>
           <div className="about-col reveal">
-            <h3>Android · Mobile</h3>
-            <p>
-              And apps that <span className="em">ship</span> — Kotlin and
-              Compose, offline-first, built to survive the messy realities of a
-              real device.
-            </p>
+            <h3>{profile.secondTitle}</h3>
+            <p>{paragraph(profile.second)}</p>
           </div>
         </div>
-
-        <div className="marquee reveal" aria-hidden="true">
-          {/* list duplicated so translateX(-50%) loops seamlessly */}
-          <div className="track">
-            {[...skills, ...skills].map((s, i) => (
-              <span className="item" key={i}>
-                {s}
-              </span>
-            ))}
+        {names.length > 0 && (
+          <div className="marquee reveal" id="skills">
+            <div className="track">
+              {[...names, ...names].map((name, i) => (
+                <span className="item" key={i} aria-hidden={i >= names.length}>{name}</span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

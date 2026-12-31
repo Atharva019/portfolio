@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Satoshi loaded via Fontshare <link> in layout; Inter via next/font (--font-inter) */
+
 
 :root {
   --ink: #0a0a0a;
@@ -51,7 +51,7 @@ nav.site-nav {
   mix-blend-mode: difference;
 }
 nav.site-nav .brand {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.3px;
@@ -111,13 +111,13 @@ nav.site-nav a:focus-visible {
   background: var(--ink);
 }
 .hero h1 {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(48px, 9vw, 116px);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -3px;
 }
-.hero h1 .mark {
+.hero h1 .mark, .studio .mark {
   background: var(--ink);
   color: var(--paper);
   padding: 0 0.12em;
@@ -212,7 +212,7 @@ nav.site-nav a:focus-visible {
   order: 2;
 }
 .proj-index {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -220,7 +220,7 @@ nav.site-nav a:focus-visible {
   margin-bottom: 18px;
 }
 .proj-title {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(36px, 5vw, 64px);
   font-weight: 800;
   letter-spacing: -2px;
@@ -246,7 +246,7 @@ nav.site-nav a:focus-visible {
   margin-bottom: 34px;
 }
 .proj-stats .stat .v {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -1px;
@@ -536,7 +536,7 @@ nav.site-nav a:focus-visible {
   border-color: var(--ink);
 }
 .case-decision-title {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
@@ -625,7 +625,7 @@ nav.site-nav a:focus-visible {
   color: var(--muted);
 }
 .case-nav-title {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.2px;
@@ -664,7 +664,7 @@ div[tabindex="0"]:focus-visible {
 }
 .about-col h3,
 .case-block h3 {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -694,6 +694,7 @@ div[tabindex="0"]:focus-visible {
 }
 /* skills marquee */
 .marquee {
+  scroll-margin-top: 84px;
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -707,7 +708,7 @@ div[tabindex="0"]:focus-visible {
   animation: marquee 32s linear infinite;
 }
 .marquee .item {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(22px, 3vw, 34px);
   font-weight: 800;
   letter-spacing: -1px;
@@ -755,7 +756,7 @@ div[tabindex="0"]:focus-visible {
   color: var(--muted);
 }
 .mini-card .mc-title {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -1px;
@@ -780,7 +781,7 @@ div[tabindex="0"]:focus-visible {
   margin-bottom: 30px;
 }
 .contact h2 {
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(44px, 8vw, 104px);
   font-weight: 800;
   letter-spacing: -3px;
@@ -793,7 +794,7 @@ div[tabindex="0"]:focus-visible {
   gap: 12px;
   background: var(--ink);
   color: var(--paper);
-  font-family: "Satoshi", var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 700;
   padding: 20px 40px;
@@ -845,7 +846,8 @@ div[tabindex="0"]:focus-visible {
 }
 
 @media (max-width: 820px) {
-  nav.site-nav .links { display: none; }
+  nav.site-nav { padding: 18px; }
+  nav.site-nav .links { gap: 14px; }
   .section { padding: 80px 0; }
   .project { grid-template-columns: 1fr; gap: 40px; }
   .project + .project { margin-top: 90px; }
@@ -870,4 +872,38 @@ div[tabindex="0"]:focus-visible {
   .vfx .box,
   .marquee .track { animation: none; }
   .reveal { transition: none; opacity: 1; transform: none; }
+}
+
+body:has(.message-panel[open]) { overflow: hidden; }
+.message-panel {
+  width: min(460px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+  border: 0;
+  border-radius: 24px;
+  padding: clamp(22px, 5vw, 36px);
+  text-align: left;
+  color: var(--ink);
+  font-size: 14px;
+}
+.message-panel::backdrop { background: #07090bb3; }
+.message-panel .dismiss { position: absolute; top: 14px; right: 18px; width: 40px; font-size: 26px; }
+.message-panel h3 { font-size: 32px; font-weight: 750; letter-spacing: -1.6px; margin-bottom: 8px; }
+.message-panel form { display: grid; gap: 18px; }
+.message-panel p { color: #555; line-height: 1.55; }
+.message-panel label { font-weight: 600; }
+.message-panel input, .message-panel textarea {
+  display: block; margin-top: 8px; padding: 14px; width: 100%; border: 1px solid #ccc;
+  resize: vertical; border-radius: 12px; font-size: 16px; font-weight: 400;
+}
+.message-panel .magnetic { justify-content: center; padding: 14px; }
+.message-panel .magnetic:disabled { opacity: .45; cursor: not-allowed; }
+.message-panel a, .message-panel p button { text-decoration: underline; text-align: center; }
+.message-panel [role=alert] { color: #91271f; }
+.hero-content, .proj-text, .mini-card, .case-copy { min-width: 0; overflow-wrap: anywhere; }
+
+.preview-return {
+  position: fixed; z-index: 51; bottom: 14px; left: 14px;
+  padding: 10px 16px; background: var(--ink); color: var(--paper);
+  border: 1px solid var(--paper); border-radius: 30px; font-size: 14px; font-weight: 600;
 }
